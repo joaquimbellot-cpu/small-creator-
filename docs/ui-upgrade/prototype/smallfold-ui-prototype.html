@@ -1092,7 +1092,7 @@ function potentialCard(c) {
 S.price = priceDefaults(DB.creators.find(c => c.subs > 20000 && c.subs < 90000 && c.eng != null && c.aud && c.status !== 'do_not_contact') || CR(1));
 
 /* ---------- shell and routing ---------- */
-const NAV = [['overview', 'Overview'], ['creators', 'Creators'], ['sponsors', 'Sponsors', 1], ['deals', 'Deals'], ['emails', 'Emails'], ['inbox', 'Inbox'], ['claude', 'Claude'], ['app-settings', 'Settings']];
+const NAV = [['overview', 'Overview'], ['creators', 'Creators'], ['sponsors', 'Sponsors', 1], ['deals', 'Deals'], ['emails', 'Emails'], ['inbox', 'Inbox'], ['app-settings', 'Settings']];
 function shell() {
   $('#app').innerHTML = `<div class="banner"><div class="banner__in"><strong>Prototype, fake data</strong><span class="m">Every person, company, email and number here is invented. Today is set to 25 Nov 2026.</span>
     <details id="try"><summary>What to try</summary><ol><li>Creators: drag the subscriber slider, tick a niche, then remove a chip.</li><li>Click a creator. Confirm or reject a Detected record. Read the suggested sponsors.</li><li>Press Link on a suggestion, then find the new card on the Deals board.</li><li>Press "Draft pitch with Claude" and compare "Facts used" with "Left out".</li><li>Press Ctrl+K or ⌘K and search for a brand.</li><li>New: the Creators list opens as cards, each with a Potential line. Open a creator and look at the \"Sponsorship potential\" card in the top right corner.</li><li>Creators, then "Sponsorship price calculator": change the format or add usage rights and read the working. Or open a creator and press "Open in the calculator".</li></ol></details>
@@ -1220,7 +1220,7 @@ document.addEventListener('change', e => {
   else if (t.matches('[data-sort]')) { st.sort = t.value; st.page = 1; renderResults(kind); }
   else if (t.matches('[data-against]')) { st.against = +t.value; renderResults(kind); }
   else if (t.matches('[data-view]')) { st.view = t.value; renderResults(kind); }
-  else if (t.matches('[data-role]')) { S.role = t.value; render(); toast(t.value === 'owner' ? 'Viewing as the owner: Export, Delete and the Claude tab are shown.' : 'Viewing as a worker: Export, Delete and the Claude tab are hidden.'); }
+  else if (t.matches('[data-role]')) { S.role = t.value; render(); toast(t.value === 'owner' ? 'Viewing as the owner: Export and Delete are shown.' : 'Viewing as a worker: Export and Delete are hidden.'); }
   else if (t.matches('[data-dealview]')) { S.dealView = t.value; render(); const f = $('#dealview-' + t.value); if (f) f.focus(); }
   else if (t.matches('[data-move]')) { const d = DB.deals.find(x => x.id === +t.dataset.move); moveDeal(d, t.value); }
   else if (t.matches('[data-mpick]')) { S.modal[t.dataset.mpick] = +t.value || null; keep(renderModal); }
