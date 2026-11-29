@@ -554,7 +554,6 @@ const CFG = {
       { id: 'views', label: 'Average views', type: 'radio', opts: () => [['1000', '1k or more'], ['5000', '5k or more'], ['10000', '10k or more'], ['25000', '25k or more']], test: (c, v) => c.avgViews >= +v },
       { id: 'lang', label: 'Language', type: 'multi', opts: () => [...new Set(DB.creators.map(c => c.lang))].sort().map(l => [l, l]), vals: c => [c.lang] },
       { id: 'country', label: 'Country', type: 'multi', opts: optCountries(() => DB.creators), vals: c => [c.country] },
-      { id: 'email', label: 'Has an email address', type: 'bool', test: c => !!c.email },
       { id: 'tag', label: 'Tag', type: 'multi', opts: () => [...new Set([...TAGS, ...DB.creators.flatMap(c => c.tags)])].map(t => [t, t]), vals: c => c.tags },
       { id: 'list', label: 'List', type: 'multi', opts: () => DB.lists.map(l => [l.id, l.name]), vals: c => DB.lists.filter(l => l.ids.includes(c.id)).map(l => l.id) }
     ],
