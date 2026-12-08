@@ -104,13 +104,6 @@ export function CreatorsFilters({ nav, counts, names, chipCount, onClearAll }: {
         <CheckList label="Country" options={withCount('country', opts.country)} selected={nav.getAll('country')} onToggle={(v) => nav.toggle('country', v)} emptyText="No creator has a country yet." />
       </FacetGroup>
 
-      <FacetGroup id="creators.email" label="Has an email address" on={nav.get('email') === '1'}>
-        <Checkbox
-          label="Only creators with an email address" hint={`(${c('email', '1')})`}
-          checked={nav.get('email') === '1'} onChange={(e) => nav.set('email', e.target.checked ? '1' : null)}
-        />
-      </FacetGroup>
-
       <FacetGroup id="creators.tag" label="Tag" on={nav.has('tag')}>
         <CheckList label="Tag" options={withCount('tag', opts.tag)} selected={nav.getAll('tag')} onToggle={(v) => nav.toggle('tag', v)} emptyText="No tags yet. Add one to ticked creators from the list." />
       </FacetGroup>

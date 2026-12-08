@@ -1,7 +1,7 @@
 // The page address of the Creators list <-> a typed filter. Used by the list page, the side panel links, saved views
 // and the CSV export, so all of them see the same rows. Bad values are ignored, never an error.
 // Address keys (build plan, section 4): q, subs, sponsored, detected, recent, by, niche, status, contacted, views, lang,
-// country, email, tag, list, sort, dir, view (cards by default, view=table for the table), page, open, for.
+// country, tag, list, sort, dir, view (cards by default, view=table for the table), page, open, for.
 import { CONTACTED_OPTIONS, NICHE_SLUGS, NICHES, PAGE_SIZE, STATUSES, STATUS_LABEL, type CreatorStatus } from './constants';
 import { formatRange, formatShort, parseRange } from '../lists/numbers';
 import type { FilterDef } from '../lists/query';
@@ -89,7 +89,7 @@ export function parseFilters(p: Params): Filters {
     views: Number.isFinite(views) && views >= 1 && views <= 100_000_000 ? views : null,
     lang: items(get(p, 'lang'), normLang),
     country: items(get(p, 'country'), (v) => (/^[a-z]{2}$/i.test(v) ? v.toUpperCase() : null)),
-    email: get(p, 'email') === '1',
+    email: false, // the "Has an email address" filter was removed (29 November); old links with email=1 are ignored
     tag: items(get(p, 'tag'), uuid),
     list: items(get(p, 'list'), uuid),
     sort: sortKey,
@@ -121,7 +121,6 @@ export function filtersToQuery(f: Partial<Filters> & { creator?: string; edit?: 
   if (f.views) sp.set('views', String(f.views));
   if (f.lang?.length) sp.set('lang', f.lang.join(','));
   if (f.country?.length) sp.set('country', f.country.join(','));
-  if (f.email) sp.set('email', '1');
   if (f.tag?.length) sp.set('tag', f.tag.join(','));
   if (f.list?.length) sp.set('list', f.list.join(','));
   const sort = f.sort ?? DEFAULT_SORT;
@@ -184,7 +183,6 @@ export function creatorFilterDefs(names: NameLookup, detected = false): FilterDe
     { key: 'views', chipLabel: (v) => `Average views: ${formatShort(Number(v))} or more` },
     { key: 'lang', label: 'Language', kind: 'list', valueLabel: names.langs },
     { key: 'country', label: 'Country', kind: 'list', valueLabel: names.countries },
-    { key: 'email', kind: 'flag', label: 'Has an email address' },
     { key: 'tag', label: 'Tag', kind: 'list', valueLabel: (v) => names.tags[v] ?? 'Unknown tag' },
     { key: 'list', label: 'List', kind: 'list', valueLabel: (v) => names.lists[v] ?? 'Unknown list' },
   ];

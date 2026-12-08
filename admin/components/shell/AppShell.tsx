@@ -15,7 +15,6 @@ export function AppShell({ staff, children }: { staff: Staff; children: React.Re
     { href: '/deals', label: 'Deals' },
     { href: '/emails', label: 'Emails' },
     { href: '/inbox', label: 'Inbox' },
-    ...(staff.role === 'owner' ? [{ href: '/claude', label: 'Claude' }] : []),
     // A worker has no other Settings page than Security, where they set up their own two-step login.
     { href: staff.role === 'owner' ? '/settings' : '/settings/security', label: 'Settings' },
   ];

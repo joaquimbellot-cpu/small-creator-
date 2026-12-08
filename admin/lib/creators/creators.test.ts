@@ -70,7 +70,7 @@ describe('filters', () => {
     });
     expect(f).toEqual({
       q: 'maya', subs: [1000, 10000], sponsored: 'yes', detected: true, recent: 90, by: [A, B], niche: ['tech', 'gaming'], status: ['new', 'contacted'],
-      contacted: 'over30', views: 5000, lang: ['en', 'pt-BR'], country: ['GB', 'US'], email: true, tag: [A], list: [B], sort: 'sponsored', dir: 'asc', view: 'table', page: 3, open: A, for: '',
+      contacted: 'over30', views: 5000, lang: ['en', 'pt-BR'], country: ['GB', 'US'], email: false, tag: [A], list: [B], sort: 'sponsored', dir: 'asc', view: 'table', page: 3, open: A, for: '',
     });
   });
   it('shows cards by default; view=table picks the table and view=cards (old links) is the default', () => {
@@ -111,9 +111,10 @@ describe('filters', () => {
     const q = filtersToQuery(f);
     expect(parseFilters(new URLSearchParams(q))).toEqual(f);
     // every key is written once
-    for (const k of ['q', 'subs', 'sponsored', 'detected', 'recent', 'by', 'niche', 'status', 'contacted', 'views', 'lang', 'country', 'email', 'tag', 'list', 'sort', 'dir', 'view', 'page', 'open']) {
+    for (const k of ['q', 'subs', 'sponsored', 'detected', 'recent', 'by', 'niche', 'status', 'contacted', 'views', 'lang', 'country', 'tag', 'list', 'sort', 'dir', 'view', 'page', 'open']) {
       expect(new URLSearchParams(q).getAll(k)).toHaveLength(1);
     }
+    expect(new URLSearchParams(q).has('email')).toBe(false); // the email filter was removed: email=1 is ignored and never written
   });
   it('old links still work', () => {
     // ?creator=<id> used to open the pop-up; it now opens the side panel
@@ -138,7 +139,7 @@ describe('filters', () => {
       p_contacted: null, p_views: null, p_lang: null, p_country: null, p_email: false, p_tag: null, p_list: null,
     });
     expect(toRpcArgs(parseFilters({ subs: '5000-9000', niche: 'tech', sponsored: 'yes', detected: '1', recent: '30', by: A, views: '1000', email: '1' }))).toMatchObject({
-      p_subs_min: 5000, p_subs_max: 9000, p_niche: ['tech'], p_sponsored: 'yes', p_detected: true, p_recent: 30, p_by: [A], p_views: 1000, p_email: true,
+      p_subs_min: 5000, p_subs_max: 9000, p_niche: ['tech'], p_sponsored: 'yes', p_detected: true, p_recent: 30, p_by: [A], p_views: 1000, p_email: false,
     });
   });
   it('cleans a saved view before it is stored or applied', () => {

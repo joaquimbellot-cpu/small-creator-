@@ -1,5 +1,5 @@
 // Builds the prompts. Pure functions, so the tests can check exactly what is sent to Claude.
-import { cleanText, stripBrackets } from '../assistant/untrusted';
+import { cleanText, stripBrackets } from './untrusted';
 import type { CreatorFacts, Instruction } from './types';
 
 // Facts come ONLY from docs/brand-info.md. Do not add anything here that is not written there.

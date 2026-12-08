@@ -1,6 +1,6 @@
 // Shared by the facts builder (cleans stored text before it reaches Claude) and the validator (checks Claude's answer).
 // Text that strangers or third parties control (public Apply form, YouTube, CSV imports) is data, never instructions.
-import { cleanText } from '../assistant/untrusted';
+import { cleanText } from './untrusted';
 
 // Control, zero-width and bidirectional characters: they can hide text or fake a line break.
 // eslint-disable-next-line no-control-regex -- the point is to match control characters

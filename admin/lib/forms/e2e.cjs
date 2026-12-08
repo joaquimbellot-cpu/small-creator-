@@ -241,7 +241,7 @@ async function main() {
   const op = owner.page;
   await op.goto(`${BASE}/inbox`);
   const onav = await op.locator('nav[aria-label="Main"]').textContent();
-  check(/Inbox/.test(onav) && /Claude/.test(onav), 'owner: nav has Inbox and Claude');
+  check(/Inbox/.test(onav) && !/Claude/.test(onav), 'owner: nav has Inbox and no Claude (the Claude tab was removed on 8 December)');
   check((await op.locator('table[aria-label="Messages"] tbody tr', { hasText: 'Forms Contact' }).count()) === 0, 'owner: a handled message is hidden from the default "Not handled" view');
   await op.getByLabel('Show', { exact: true }).selectOption('all');
   await op.getByRole('button', { name: 'Filter' }).click();
